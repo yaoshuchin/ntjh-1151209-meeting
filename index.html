@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>南投國中 115 學年度第一學期第三次導師會報</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1e3a5f;
+      --primary-light: #2b5282;
+      --primary-soft: #e8eff7;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --success: #0f766e;
+      --success-soft: #ccfbf1;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Lock Screen */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #162c47 0%, #1e3a5f 55%, #2a4d7a 100%);
+    }
+    .lock-overlay.hidden { display: none; }
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      text-align: center;
+    }
+    .lock-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lock-title {
+      margin: 0 0 6px;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .lock-sub {
+      margin: 0 0 24px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .lock-form { display: flex; flex-direction: column; gap: 12px; }
+    .lock-input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      text-align: center;
+      letter-spacing: 0.15em;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .lock-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.14);
+    }
+    .lock-btn {
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--primary);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .lock-btn:hover { background: var(--primary-light); }
+    .lock-btn:active { transform: scale(0.99); }
+    .lock-error {
+      min-height: 22px;
+      font-size: 0.88rem;
+      color: var(--danger);
+      font-weight: 500;
+    }
+    .lock-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* App Shell */
+    .app-shell { display: none; min-height: 100vh; flex-direction: column; }
+    .app-shell.visible { display: flex; }
+
+    /* Header */
+    .top-header {
+      background: linear-gradient(120deg, #172e4a 0%, #1e3a5f 65%, #274b78 100%);
+      color: #fff;
+      padding: 18px 24px 0;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-top {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand-meta {
+      margin-top: 4px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      padding: 7px 12px 7px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 0.88rem;
+      width: 210px;
+      outline: none;
+      transition: background 0.2s, width 0.2s;
+    }
+    .search-input::placeholder { color: #cbd5e1; }
+    .search-input:focus { background: rgba(255,255,255,0.2); width: 250px; }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #a7f3d0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .icon-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.22); }
+
+    /* Top Tabs */
+    .tab-bar {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 10px 18px;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      border-radius: 8px 8px 0 0;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .tab-btn.active {
+      color: #fff;
+      background: rgba(255,255,255,0.14);
+      border-bottom-color: #fbbf24;
+    }
+
+    /* Main Content */
+    .main-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 22px auto 48px;
+      padding: 0 20px;
+      flex: 1;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Sub-nav Pills */
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .sub-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .sub-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .sub-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Grid & Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+    .kpi-value { font-size: 1.7rem; font-weight: 800; color: var(--primary); }
+    .kpi-desc { font-size: 0.84rem; color: var(--text-muted); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-amber { background: var(--accent-soft); color: #92400e; }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+
+    /* Report List */
+    .report-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .report-item {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border-left: 3px solid #cbd5e1;
+      font-size: 0.95rem;
+    }
+    .report-item.highlight {
+      border-left-color: var(--accent);
+      background: #fffbeb;
+    }
+    .report-item.urgent {
+      border-left-color: var(--danger);
+      background: #fef2f2;
+    }
+    .u { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+    .b { font-weight: 700; color: #0f172a; }
+    .sub-block {
+      margin-top: 6px;
+      padding-left: 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    a.ext-link {
+      color: #1d4ed8;
+      word-break: break-all;
+      font-weight: 500;
+    }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 10px; }
+    .tl-row {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 12px;
+      align-items: baseline;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+    }
+    .tl-date {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+    .tl-text { font-size: 0.92rem; }
+
+    /* Bar Chart */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 68px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .bar-track {
+      height: 22px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1e3a5f, #3b82f6);
+      transition: width 0.5s ease;
+    }
+
+    /* Tables */
+    .table-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .mini-input {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .mini-input:focus { border-color: var(--primary); }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    /* InfoSec 3 No / 3 Yes */
+    .sec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .sec-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .sec-no { background: #fef2f2; border-color: #fecaca; }
+    .sec-yes { background: #f0fdf4; border-color: #bbf7d0; }
+
+    /* Search Results Banner */
+    .search-results-panel {
+      display: none;
+      margin-bottom: 20px;
+    }
+    .search-results-panel.active { display: block; }
+    mark {
+      background: #fde68a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media print {
+      .lock-overlay, .header-actions, .tab-bar, .sub-nav, .table-tools { display: none !important; }
+      .app-shell { display: block !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+      .top-header { position: static; background: #fff; color: #000; box-shadow: none; }
+      .brand-meta { color: #333; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen -->
+  <div id="lockOverlay" class="lock-overlay">
+    <div class="lock-card">
+      <div class="lock-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h2 class="lock-title">南投國中導師會報資料專區</h2>
+      <p class="lock-sub">115 學年度第一學期第三次導師會報（115年12月9日）</p>
+      <form id="lockForm" class="lock-form" autocomplete="off">
+        <input id="pwdInput" type="password" class="lock-input" placeholder="請輸入存取密碼" required autofocus />
+        <button type="submit" class="lock-btn">驗證進入</button>
+        <div id="lockError" class="lock-error"></div>
+      </form>
+      <div class="lock-note">請向學校管理員或承辦人員洽詢授權密碼</div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="appShell" class="app-shell">
+    <header class="top-header">
+      <div class="header-top">
+        <div class="brand">
+          <h1>南投國中 115 學年度第一學期第三次導師會報</h1>
+          <div class="brand-meta">
+            <span>主席報告：(學務處)</span>
+            <span>日期：<span class="u">115年12月9日上午8:15分</span></span>
+            <span>地點：教師午餐教室</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="search-box">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="globalSearch" type="search" class="search-input" placeholder="搜尋各處室報告關鍵字..." />
+          </div>
+          <span class="status-pill">● 已驗證</span>
+          <button id="printBtn" class="icon-btn" type="button">列印</button>
+          <button id="lockBtn" class="icon-btn" type="button">鎖定</button>
+        </div>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="導師會報分頁">
+        <button class="tab-btn active" data-tab="overview" role="tab">總覽與議程</button>
+        <button class="tab-btn" data-tab="student-affairs" role="tab">學務處</button>
+        <button class="tab-btn" data-tab="academic-affairs" role="tab">教務處</button>
+        <button class="tab-btn" data-tab="general-affairs" role="tab">總務處與家長會</button>
+        <button class="tab-btn" data-tab="counseling" role="tab">輔導室</button>
+      </nav>
+    </header>
+
+    <main class="main-container">
+      <!-- Global Search Results -->
+      <section id="searchResultsPanel" class="card search-results-panel">
+        <div class="card-header">
+          <h2 class="card-title">關鍵字搜尋結果</h2>
+          <span id="searchCount" class="badge">0 筆</span>
+        </div>
+        <div id="searchResultsList" class="report-list"></div>
+      </section>
+
+      <!-- TAB 1: 總覽與議程 -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">會議時間與地點</div>
+            <div class="kpi-value" style="font-size:1.25rem;">115/12/9 (三) 08:15</div>
+            <div class="kpi-desc">教師午餐教室｜主席報告：(學務處)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">寒假輔導預估總人數</div>
+            <div class="kpi-value">171 人</div>
+            <div class="kpi-desc">一年級 33｜二年級 49｜三年級 89（預計開 7 班）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">本學年家長會委員</div>
+            <div class="kpi-value">14 位</div>
+            <div class="kpi-desc">會長 1 位、常委 2 位、委員 11 位</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">全國學生美術比賽</div>
+            <div class="kpi-value">7 件獲獎</div>
+            <div class="kpi-desc">甲等 1 件（大功一次）、佳作 6 件（小功二次）</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">會議議程</h2>
+              <span class="badge">第三次導師會報</span>
+            </div>
+            <ul class="report-list">
+              <li class="report-item">一、主席報告：(學務處)　<span class="b">日期：</span><span class="u">115年12月9日上午8:15分</span></li>
+              <li class="report-item">
+                二、各處室報告：　<span class="b">地點：</span>教師午餐教室
+                <div class="sub-block">1、教務處　　2、總務處　　3、輔導室</div>
+              </li>
+              <li class="report-item">三、導師時間</li>
+              <li class="report-item">四、校長致詞</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">近期重要時程總覽</h2>
+              <span class="badge badge-amber">含手寫修正日期</span>
+            </div>
+            <div class="timeline">
+              <div class="tl-row"><span class="tl-date">12/09 (三)前</span><span class="tl-text">註冊組：第二次段考【段考成績】及【平時成績】上網輸入截止</span></div>
+              <div class="tl-row"><span class="tl-date">12/11 (五)前</span><span class="tl-text">午餐秘書：116年寒假貧困學生午餐費補助申請表繳回；教學組英語文競賽</span></div>
+              <div class="tl-row"><span class="tl-date">12/14 (一)12:00前</span><span class="tl-text"><span class="b">衛生組（手寫更正）：</span>生活智慧王提案、校園你我他攝影比賽繳回</span></div>
+              <div class="tl-row"><span class="tl-date">12/16 (三)前</span><span class="tl-text">健康中心：各班未交視力回條完成繳交（1151216前）</span></div>
+              <div class="tl-row"><span class="tl-date">12/18~12/28</span><span class="tl-text">特教組：12/18前領鑑定同意書、12/24前繳回、12/21-12/28網路提報</span></div>
+              <div class="tl-row"><span class="tl-date">12/22 (二)前</span><span class="tl-text">健康中心：一年級新生體檢異常複查結果回條送至健康中心</span></div>
+              <div class="tl-row"><span class="tl-date">12/23~12/24</span><span class="tl-text">教學組：三年級第二次複習考（1-4冊）；輔導組得勝者課程末次(12/23-30)</span></div>
+              <div class="tl-row"><span class="tl-date">116/1/15~1/27</span><span class="tl-text">第八節結束(1/15) → 三段(1/18-19) → 結業式(1/21) → 寒輔(1/21-27)</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 學務處 -->
+      <section id="tab-student-affairs" class="tab-panel">
+        <div class="sub-nav" data-target="student-affairs">
+          <button class="sub-pill active" data-filter="all">全部組別</button>
+          <button class="sub-pill" data-filter="sa-discipline">壹、訓育組</button>
+          <button class="sub-pill" data-filter="sa-life">貳、生教組</button>
+          <button class="sub-pill" data-filter="sa-sports">參、體育組</button>
+          <button class="sub-pill" data-filter="sa-hygiene">肆、衛生組</button>
+          <button class="sub-pill" data-filter="sa-health">健康中心</button>
+          <button class="sub-pill" data-filter="sa-lunch">午餐秘書</button>
+        </div>
+
+        <div class="card filter-group" data-group="sa-discipline">
+          <div class="card-header"><h2 class="card-title">壹、訓育組</h2><span class="badge">6 項</span></div>
+          <ul class="report-list">
+            <li class="report-item">一、本校國樂團參加115學年度全國學生音樂比賽南投縣初賽，榮獲「絲竹室內樂合奏」國中團體組優等，國樂團楊琴個人賽優等。</li>
+            <li class="report-item">二、本校口琴隊參加115學年度全國學生音樂比賽南投縣初賽，榮獲「口琴四重奏」國中團體組優等。</li>
+            <li class="report-item">三、二年級隔宿露營與三年級畢業旅行的導師補休事情已完畢，謝謝各位導師的協助。</li>
+            <li class="report-item">四、一年級戶外教育時間預定116年3月，地點后里糖廠/麗寶樂園，詳細等招標完成再公布。</li>
+            <li class="report-item">五、該週無週會的年級，煩請導師提醒各班班會紀錄簿負責人，記得至學務處拿班會紀錄簿開班會，並於當天放學前交至學務處。</li>
+            <li class="report-item">六、11月份仁愛基金1人申請。</li>
+          </ul>
+        </div>
+
+        <div class="card filter-group" data-group="sa-life">
+          <div class="card-header"><h2 class="card-title">貳、生教組</h2><span class="badge">7 項</span></div>
+          <ul class="report-list">
+            <li class="report-item">一、最近天氣變化不穩定，學生可先自行調配衣服長、短袖，但服裝外面仍以校內服裝為主。</li>
+            <li class="report-item">二、中午用餐時間請導師宣導學生用餐禮儀，注意用餐的音量。</li>
+            <li class="report-item">三、調閱監視器畫面須符合相關法規(例如個資法)，如需要協助調閱監視器畫面，請導師偕同調閱，並協助辨別學生身分，以利釐清事實經過。</li>
+            <li class="report-item urgent">四、如發現校內學生有抽電子菸和紙菸的情形，請通知生教組或學務人力處理，一經查獲抽電子菸和紙菸，將直接送衛生局進行裁罰，請導師轉知學生不要吸食電子菸和紙菸。</li>
+            <li class="report-item urgent">五、近期學生情緒較不穩定，有學生自傷的情形發生，如班上有學生較情緒不穩定，麻煩老師多注意學生下課動向。</li>
+            <li class="report-item">六、縣府重申，教師要正向管教，不要有不當管教行為與體罰行為。</li>
+            <li class="report-item">七、請導師如需懲處，懲處事由應明列清楚，另如已有採取一般管教仍未改善，亦請備註於懲處單上。</li>
+          </ul>
+        </div>
+
+        <div class="card filter-group" data-group="sa-sports">
+          <div class="card-header"><h2 class="card-title">參、體育組</h2><span class="badge">2 項</span></div>
+          <ul class="report-list">
+            <li class="report-item">一、116年中小聯運羽球賽116年2/12-2/14日比賽場地暫定營北國中、桌球賽2/20-2/21日比賽場地在草屯體育館、田徑賽2/15-2/17日在縣立體育場舉行。</li>
+            <li class="report-item">二、全校運動會將於下學期跑道落成一併舉行。</li>
+          </ul>
+        </div>
+
+        <div class="card filter-group" data-group="sa-hygiene">
+          <div class="card-header"><h2 class="card-title">肆、衛生組</h2><span class="badge badge-amber">10 項｜含手寫更正 12/14</span></div>
+          <ul class="report-list">
+            <li class="report-item">一、感謝二年級各班協助三年級校外教學打掃；一年級各班協助二年級校外教學打掃。另外特別感謝一年1班協助隔宿露營期間垃圾場區整理，表現優良。</li>
+            <li class="report-item">二、因應今年流感、腺病毒、呼吸道融合病毒及黴漿菌等反覆流行，敬請導師宣導勤洗手、衛生防疫。若有感冒症狀，一定要戴上口罩，並選擇在家休息，保護自己及他人。</li>
+            <li class="report-item">三、若有下雨造成樓梯濕滑，請負責的班級務必將積水清除，以避免學生行走時跌倒。</li>
+            <li class="report-item highlight">四、115學年度<span class="b">【生活智慧王-舊物再利用提案】</span>旨在發揮巧思將生活周邊小物做再次利用及設計。<span class="b">請一年級班級至少每班一件提案(學習單形式：不用做出來，進行紙上企劃報告)，請在12/14(一)12:00前背面貼報名表繳回衛生組。</span></li>
+            <li class="report-item highlight">五、115學年度<span class="b">【校園你我他攝影比賽】</span>二年級各班至少一件(個人賽至多三件)，一、三年級、教職員自由參加，照片<span class="b">請在12/14(一)12:00前背面貼報名表繳回衛生組</span>，優良作品擇日於校內展覽。</li>
+            <li class="report-item">
+              六、115學年度<span class="b">【花台美化—種植有機蔬菜活動】</span>於12/30(三)敘獎截止。
+              <div class="sub-block">評分方式：蔬菜收成，通知學務處拍照(或傳照片給衛生組)認定即可。</div>
+              <div class="sub-block">敘獎方式：由導師提報十位熱心參與同學嘉獎乙次或抵銷警告一支(擇一)，以茲獎勵。</div>
+            </li>
+            <li class="report-item">七、近日打掃時間發現學生會將打掃用的棍子，拿來揮舞打斷(碎)情形，懇請導師叮嚀掃具正確使用，並於打掃時間多關心及留意打掃安全。</li>
+            <li class="report-item">八、秋季時節落葉較多，感謝負責外區的班級認真打掃，維持校園環境整潔。但外區常出現人工垃圾，也麻煩負責班級多加留意掃區內的人工垃圾，並將之清理乾淨。並多提醒同學養成順手將垃圾撿起的好習慣。</li>
+            <li class="report-item">九、請導師提醒同學，預先將資源垃圾在教室處理好，再拿至垃圾場傾倒，以免學生花太多時間在垃圾場進行處理，影響上課時間。特別感謝黃龍川老師及201同學協助垃圾場處理工作，另請倒垃圾同學定時將垃圾桶清洗乾淨，以免發生臭味。</li>
+            <li class="report-item">十、學校廁所目前已較老舊，為避免廁所馬桶堵塞，以致於無法使用，請全校師生將各項用品(包含衛生紙)放置在廁所內的垃圾桶內，勿直接丟入馬桶，感謝大家的配合！若廁所內沒有垃圾桶，請負責打掃班級於8:00-8:15到掃具間領取，或通知衛生組長協助處理。</li>
+          </ul>
+        </div>
+
+        <div class="card filter-group" data-group="sa-health">
+          <div class="card-header"><h2 class="card-title">健康中心：</h2><span class="badge">9 項</span></div>
+          <ul class="report-list">
+            <li class="report-item highlight">一、一年級新生體檢報告日前已發放，請導師再提醒學生，檢查異常者請依建議科別盡速到醫療院所做進一步檢查，<span class="u">請將通知單請醫師填寫複查結果，回條請於12月22日前送至健康中心</span>，以利登錄於學生健康系統，再次感謝您的協助~</li>
+            <li class="report-item highlight">二、本學期各班視力回條已陸續完成繳交，感謝各位導師的協助。尚有部分學生未交，懇託老師們再幫忙催一波，請於<span class="u">1151216</span>前完成繳交，感恩~</li>
+            <li class="report-item">三、目前仍是流感、(黴漿菌肺炎)的高峰期請學生留意身體的狀況，尚未補種流感疫苗的同學，請盡速持補種單至醫療院所補接種。如有發燒38度及咳嗽戴上口罩迅速就醫並在家休息，多喝開水勤洗手，養成規律的生活習慣以增強免疫力。</li>
+            <li class="report-item">四、近日有許多學生使用美工刀時割傷自己，請提醒同學若帶美工刀、縫紉針等用具到校，使用時應注意安全，不使用時要收好，避免造成傷害。</li>
+            <li class="report-item">五、導師辦公室的急救箱，由每樓層最小班號的衛生股長負責管理。急救箱物品，若有急需補充或換之藥品，也可向健康中心登記領取。每學期末統一交回健康中心清點並補充用品，開學日再領回。</li>
+            <li class="report-item">六、健康中心依規無法提供”藥物”，請導師協助宣導，同學身體若有不適需就醫並按時服藥，若遇在校期間(中午)須服藥，請記得自行帶藥物到校按時服用。</li>
+            <li class="report-item">七、請提醒學生：為不影響學生上課，除緊急傷病外，學生應利用下課時間洽用健康中心。</li>
+            <li class="report-item">八、學生傷病須到健康中心時，應先報告導師、任課老師或請班上同學轉告老師，並由熟知健康中心的同學陪同。</li>
+            <li class="report-item">九、學生至健康中心處理傷病，應詳實的描述不適或受傷情形，勿隱瞞，才能快速並正確評估處理。傷病處理後，應填寫傷病處理登記表。</li>
+          </ul>
+        </div>
+
+        <div class="card filter-group" data-group="sa-lunch">
+          <div class="card-header"><h2 class="card-title">午餐秘書：</h2><span class="badge">3 項</span></div>
+          <ul class="report-list">
+            <li class="report-item highlight">一、「<span class="b">116年寒假期間貧困學生午餐費補助</span>」，本案公文已到，請各位導師協助宣導及受理申請。申請表請學生至午餐秘書處索取，並請於<span class="u">12月11日前</span>將申請表繳回午餐秘書。申請對象(符合下列任一情形者)：1.低收入戶學生。2.中低收入戶學生。3.家庭突發因素致生活陷困者。4.經導師訪視認定之學生(含父母非自願性失業滿一個月以上，無薪休假，或任一方具身心障礙等情形)。</li>
+            <li class="report-item">二、為全校師生健康考量，煩請導師提醒班上同學，抬餐盤餐前務必清潔雙手，清潔打菜用餐桌面；抬餐同學不要在抬餐時將鐵蓋掀開看菜色，避免蒼蠅昆蟲異物飛入；在教室用餐，勿邊走邊喝，觀感不佳，感謝導師協助！</li>
+            <li class="report-item highlight">三、若當天班上有同學因<span class="b">請假中午不用餐</span>或有同學轉出入等，請貴班合作社代表務必一定要在<span class="b">當天8：15前先告知午餐(在午秘座位桌上用餐人數異動登記表上確實登記)</span>以利加退餐，避免菜量不足或浪費，感謝導師協助。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB 3: 教務處 -->
+      <section id="tab-academic-affairs" class="tab-panel">
+        <div class="sub-nav" data-target="academic-affairs">
+          <button class="sub-pill active" data-filter="all">全部組別</button>
+          <button class="sub-pill" data-filter="aa-common">共同事項</button>
+          <button class="sub-pill" data-filter="aa-teaching">教學組</button>
+          <button class="sub-pill" data-filter="aa-reg">註冊組</button>
+          <button class="sub-pill" data-filter="aa-dev">課發組</button>
+          <button class="sub-pill" data-filter="aa-equip">設備組</button>
+          <button class="sub-pill" data-filter="aa-info">資訊組</button>
+        </div>
+
+        <div class="card filter-group" data-group="aa-common">
+          <div class="card-header"><h2 class="card-title">教務共同事項</h2><span class="badge">6 項</span></div>
+          <ul class="report-list">
+            <li class="report-item">1. 寒假輔導116年1/21（四）-1/27（三）</li>
+            <li class="report-item">2. 寒輔預計三年級開4個班，二年級2個班，一年級1個班，導師部分請同年段導師輪流支援</li>
+            <li class="report-item">3. 科技化評量請導師協助提醒</li>
+            <li class="report-item">4. 教學正常化謝謝各位老師協助並請老師不要公告成績單及名次，早自習勿安排測驗</li>
+            <li class="report-item">5. 學習扶助計畫評量網站，請導師有空記得瀏覽了解學生測驗狀況，12月將對個案進行成長測驗</li>
+            <li class="report-item">6. 轉入生皆以縣府編班程式處理，公平公正公開，本校非管制學校，沒有30人為上限無法轉入此規定，如各班超過30人，下學年度可以考慮重編班</li>
+          </ul>
+        </div>
+
+        <div class="card filter-group" data-group="aa-teaching">
+          <div class="card-header"><h2 class="card-title">教學組</h2><span class="badge">4 項</span></div>
+          <ul class="report-list">
+            <li class="report-item highlight"><span class="b">1. 煩請各位老師，調、代課務必提前至教學組填寫表單，以利排代課的工作進行，另外有請公假須排代課的同仁，也務必提早知會教學組，教學組這裡無法得知各位同仁的請假資料，感謝各位老師</span></li>
+            <li class="report-item">2. 12/23(三)及24(四)等兩天要進行三年級第二次複習考，考試範圍為1-4冊</li>
+            <li class="report-item">3. 12/11(五)將進行115學年度英語文競賽</li>
+            <li class="report-item">4. 麻煩各班導師，請務必提醒各班的學藝股長，務必在每周三將教學日誌以及第八節輔導課日誌送至教學組進行檢查，最近常發現有許多班級的學藝股長都忽略這項工作，麻煩各位導師多多督促，感謝</li>
+          </ul>
+        </div>
+
+        <div class="card filter-group" data-group="aa-reg">
+          <div class="card-header"><h2 class="card-title">註冊組</h2><span class="badge">10 項｜含寒輔人數統計</span></div>
+          <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px;">
+            <div style="font-weight:700;color:var(--primary);margin-bottom:10px;">寒假輔導調查統計人數視覺化（合計預計 171 人｜開班再另行公布）</div>
+            <div class="bar-row"><span>一年級</span><div class="bar-track"><div class="bar-fill" style="width:37%;"></div></div><span class="b">33 人</span></div>
+            <div class="bar-row"><span>二年級</span><div class="bar-track"><div class="bar-fill" style="width:55%;"></div></div><span class="b">49 人</span></div>
+            <div class="bar-row" style="margin-bottom:0;"><span>三年級</span><div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div><span class="b">89 人</span></div>
+          </div>
+          <ul class="report-list">
+            <li class="report-item highlight">1. 第二次段考於12/2(三)、12/3(四)舉行，請各位老師同仁協助務必於<span class="b">12月9日(三)</span>前完成上網輸入第二次段考<span class="b">【段考成績】</span>及<span class="b">【平時成績】</span>(提醒本次二段藝文、綜合、健體領域及科技領域需開始輸入平時成績了)</li>
+            <li class="report-item highlight">2. <span class="b">導師請注意，班上若有本次段考缺考的同學請通知於<span class="u">12月4日(五)</span>前完成補考</span>，以利任課老師批改輸入成績及學期成績結算。</li>
+            <li class="report-item">3. 全誼成績校務系統網址為<a class="ext-link u" href="https://eschool.ntct.edu.tw/" target="_blank" rel="noopener">https://eschool.ntct.edu.tw/</a>，因為資安關係，系統會要求老師每兩個月左右更改密碼，若怕忘記密碼，可於更改後再改回舊密碼。</li>
+            <li class="report-item">4. 三年級第一次志願模擬選填因為還未通知開會，<span class="b">到時再通知三年級導師時間如何運用。</span></li>
+            <li class="report-item highlight">5. 本學期第八節課116年1月15日(星期五)結束，116年1月18日(一)-1/19(二)日是第三次段考，1月21日結業式，<span class="b">(因為期末需要成績結算，要計算補考人數，再請任課老師們在1/20放學前，輸完三段平時及段考成績，謝謝您)</span>。</li>
+            <li class="report-item">6. 寒假輔導一、二、三年級還在統計中，開課時間116年1/21（四）-1/27（三）。</li>
+            <li class="report-item">7. 寒假輔導課7:50-11:50，共5天每人收費600元(具有低收入戶證明之學生免繳納費用，低收學生會拿到0元繳費單，費用皆為本校自行吸收縣府無補助)。</li>
+            <li class="report-item">
+              8. 截至上週五寒假調查表統計人數
+              <div class="sub-block">一年級：預計有33人　｜　二年級：預計有49人　｜　三年級：預計有89人　（開班再另行公布）</div>
+            </li>
+            <li class="report-item">9. 轉學生目前入班狀況皆經由縣府編班程式進行跑班，再通知導師。縣府編班程式主要是依照目前各班人數(包含特殊生抵減人數)，如人數相同再由亂數決定，因此有可能班上如人數較少，會連補2位以上的轉入生。目前一年級人數102為22人，二年級人數201,202同為28人，三年級305,301分別為23和24人。</li>
+            <li class="report-item">10. 三年級大頭照在校拍照各班都完成，謝謝老師們的協助。還未繳交完照片的班級，還請幫忙催繳，以利會考作業，謝謝</li>
+          </ul>
+        </div>
+
+        <div class="card filter-group" data-group="aa-dev">
+          <div class="card-header"><h2 class="card-title">課發組</h2><span class="badge">2 項</span></div>
+          <ul class="report-list">
+            <li class="report-item">1. 115學年度第一學期學習扶助課程已於12月4日完全結束。緊接著是115學年度科技化評量之成長測驗施測，目前已排定好每一位個案學生的施測日期與教室，12/4星期五中午集合各班班長發放通知單。屆時再懇請導師協助提醒學生準時出席。</li>
+            <li class="report-item">2. 成長測驗實施時間統一在早自習7:30-8:10，地點為資1、資2及資3教室，最快8:00才讓學生返回教室，避免影響各班早自習班級經營。</li>
+          </ul>
+        </div>
+
+        <div class="card filter-group" data-group="aa-equip">
+          <div class="card-header"><h2 class="card-title">設備組</h2><span class="badge">6 項</span></div>
+          <ul class="report-list">
+            <li class="report-item">1. 目前校內科展製作固定星期一~四中午於第三電腦教室進行(段考週暫停)，感謝各位導師及指導老師的協助。校內科展作品繳交日期為116.3.4。</li>
+            <li class="report-item">2. 再麻煩導師協助提醒視聽股長每天都要將總電源、大、小電視電源關閉。感謝導師的協助幫忙。</li>
+            <li class="report-item">
+              3. 借用2F、3F家政教室及舞蹈教室需線上登記。線上登記完成後，再請學生至設備組登記借用鑰匙。當天借用並當天歸還，也請使用家政教室的班級任課老師協助指導學生確實整理乾淨、關閉電燈、電扇或電器及將門窗上鎖，以利下一個班級借用，若有違反規定，則班級暫停禁止借用家政教室2個月。感謝各位老師的配合。(註:2F家政教室星期五早上1-4節固定為資源班技藝課程使用。)
+              <div class="sub-block">網址：<a class="ext-link u" href="https://sites.google.com/ntjh.ntct.edu.tw/specializedclassroom-borrowing/" target="_blank" rel="noopener">https://sites.google.com/ntjh.ntct.edu.tw/specializedclassroom-borrowing/</a></div>
+            </li>
+            <li class="report-item">4. 圖書館12月感恩點燈活動，邀請學生到圖書館寫感恩小卡後，懸掛在圖書館聖誕樹燈，再加上完成借書後，就可以獲得小禮物乙份。</li>
+            <li class="report-item">5. 2027年新年祈願字，活動詳情請看活動海報。</li>
+            <li class="report-item">6. 請各班踴躍借閱班級書箱，<span class="b">借期借量皆不限</span>，希望能讓書籍廣為實用，尤其是每周晨讀時間，學生手邊沒有課外書可閱讀時，歡迎各班導師請圖書股長到圖書館借閱書箱，一人一冊很方便晨讀運用，不用煩惱同學個人借書逾期未歸還的困擾。</li>
+          </ul>
+        </div>
+
+        <div class="card filter-group" data-group="aa-info">
+          <div class="card-header"><h2 class="card-title">資訊組：</h2><span class="badge">10 項</span></div>
+          <ul class="report-list">
+            <li class="report-item">
+              1. 恭賀本校學生參加南投縣貓咪盃競賽國中生活AI互動組榮獲佳作！
+              <div class="sub-block">獲獎名單如下：201<span class="b">陳揚宗</span> 203<span class="b">陳宥熙</span> 203<span class="b">許晉嘉</span> 203<span class="b">許泳煜</span> 205<span class="b">陳怡瑄</span> 205<span class="b">賴依伶</span> 302<span class="b">陳怡潔</span> 305<span class="b">張慺潼</span> 指導老師 <span class="b">楊宗賢師</span></div>
+            </li>
+            <li class="report-item">
+              2. 恭賀本校學生參加南投縣2026山城數位黑客松暨第四屆麥克松競賽 榮獲佳作！
+              <div class="sub-block">獲獎學生如下：302<span class="b">陳怡潔</span> 305<span class="b">張慺潼</span> 205<span class="b">陳怡瑄</span> 指導老師 <span class="b">楊宗賢師</span></div>
+            </li>
+            <li class="report-item">3. 本校的<span class="u">康軒雲學校</span>教學平台的師生帳密皆已經建置完畢，此平台是針對國、英、數、自、社五科，老師可派送影片或試題給學生，學生也可自主練習看影片學習或練習試題，也請老師們善加利用，可增強學生的實力，也讓教學有事半功倍的成效，老師預設的<span class="b">帳號及密碼皆為公務帳號，密碼無法自行更改，欲改密碼請洽資訊組長</span>；學生<span class="b">帳號為學號，密碼為生日月日4碼(如生日為3月8日就輸入0308)+身分證末4碼(如身分證為M123456789，就輸入6789)〔如上密碼請輸入03086789〕</span>。康軒雲學校的連結在投中校網的學生自主學習專區中有放置，請多加利用。</li>
+            <li class="report-item">4. 南投縣115年度”一師一載具，生生有平板”計畫中的載具(ipad)及充電車已進入學校，已於115學年度開學後正式使用，每個學生均有一台ipad可使用，各班級的ipad及充電車已置放於各班，故請各班級2位平板股長負責該班平板的借用歸還及檢查平板是否確實充電及充電車是否確實上鎖，若有使用需求，請至教務處登記借用，不便之處，請多配合，感恩!!</li>
+            <li class="report-item highlight">5. 本校班級86吋大屏<span class="b">請連有線(乙太)網路</span>，如此可確保網路頻寬順暢，<span class="b u">別再改連無線網路</span>而造成頻寬不足的現象。[請導師協助告知負責同學，謝謝!]</li>
+            <li class="report-item">6. 本校教師向資訊組借用的ipad，請務必常常連網使用[縣府會查老師是否有在使用]，連網請連PAD(不須密碼)，也請妥善保管與利用，若需要其他APP，請洽資訊組!!</li>
+            <li class="report-item">7. 本校ipad有內建loilonote app，是一個使用ipad教學非常好用的軟體，縣府持續付費讓南投縣內的師生都能使用，本校學生的loilonote的帳密皆已經建置完畢，若老師同仁有需要loilonote的帳密，請洽資訊組。</li>
+            <li class="report-item">8. 若老師使用數位教學平台，需要學生的OPENID，可請學生自己到<span class="b u">投中校網</span>的<span class="b u">學生專區</span>中的<span class="b u">OPENID帳密查詢</span>，點選學校、班級、座號及輸入學校辦的google帳號，及驗證碼後，並按下”送出查詢帳密”即可，此時到學校辦的google帳號的信箱查詢，就可查到學生自己的openid帳密。</li>
+            <li class="report-item">9. 若有同仁發現自己的電腦中毒，請先拔除網路線，並通知資訊組協助處理。</li>
+            <li class="report-item">
+              10. 網路資訊安全宣導~"三不三要"
+              <div class="sec-grid">
+                <div class="sec-box sec-no">
+                  <div class="b" style="color:var(--danger);margin-bottom:4px;">三不：</div>
+                  <div>(1) 來歷不明網址”不”點入</div>
+                  <div>(2) 不信任的軟體”不”下載</div>
+                  <div>(3) 網路資訊”不”要太相信</div>
+                </div>
+                <div class="sec-box sec-yes">
+                  <div class="b" style="color:var(--success);margin-bottom:4px;">三要：</div>
+                  <div>(1)重要的資料”要”備份</div>
+                  <div>(2)系統及防毒”要”更新</div>
+                  <div>(3)網路資訊”要”停看聽</div>
+                </div>
+              </div>
+              <div class="sub-block" style="margin-top:8px;color:var(--danger);">*另外:個人私密資料盡量不要留在網路上喔!*</div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB 4: 總務處與家長會 -->
+      <section id="tab-general-affairs" class="tab-panel">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">總務處工作報告 — 目前工作與即將進行</h2><span class="badge">工程與行政</span></div>
+          <div class="two-col" style="margin-bottom:0;">
+            <div>
+              <h3 style="margin:0 0 10px;font-size:1rem;color:var(--primary);">● 目前工作：</h3>
+              <ul class="report-list">
+                <li class="report-item">1. 115操場跑道整建工程10/19開工，工程計畫預定明年2月中旬完工。</li>
+                <li class="report-item">2. 教育部核定A棟大樓114-116年公立國民中小學老舊廁所整修工程計畫11/18辦理第四標無廠商投標故流標，目前與設計師討論細部設計更改讓土方打除數量減少及其他項目壓到合理的預算。承辦人表示不會增加預算。</li>
+                <li class="report-item">3. 115年度老舊廁所工程委託設計監造勞務標預計12/11開標(B棟)。</li>
+                <li class="report-item">4. 跟縣府申請南投國中消防採水口設備工程經費，縣府已錄案研議。</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="margin:0 0 10px;font-size:1rem;color:var(--primary);">● 即將進行：</h3>
+              <ul class="report-list">
+                <li class="report-item">1. 視聽教室氣密窗門施工預計11月底至12月初施工(週二不施工)</li>
+                <li class="report-item">2. 移除大王椰子樹共4棵(樹胸徑40.1~51.2公分)乙案，業經本縣議會同意備查(依據南投縣議會115年11月3日投議議字第1150007134號函辦理。承辦人表示明年有移除樹木經費時會再請我們申請移除。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">● 請大家共同配合事項：</h2><span class="badge">7 項</span></div>
+          <ul class="report-list">
+            <li class="report-item">1. 胡銘隆會長謹慎審核家長會經費。由於本學年14位委員(含會長)，家長會捉襟見肘。</li>
+            <li class="report-item">2. 再請幫忙宣導學生廁所用完關燈的隨手習慣，請各班導師協助宣導，未來總務處亦會加強宣導，以節省用電(11/13周五有發現一年級二樓男女廁所沒有關)。</li>
+            <li class="report-item">3. 中午用餐及打掃時間請各班視情況節約能源，如二三樓教室較明亮，便可關閉電燈。若班上有鼠患，請先消毒環境，先不要放食物在教室，若要捕鼠籠可來找莊先生放置。</li>
+            <li class="report-item highlight">4. 放學後，<span class="b">教室大屏,門窗,電扇請務必關好</span>，每天會做例行性檢查，教師區的吊扇及壁扇忘了關機率較大，麻煩導師請事務股長最後離開再檢查一次確認。教室花台那邊的燈比較容易忘記關，再請事務股長留意。11月份有發現一年級班級教室大屏及學習角電腦沒有關閉電源(11/15和11/22發現)，再請老師提醒事務股長留意。<span class="b">11/27(五)</span>一年級三樓樓梯燈有打開，再請老師們留意學生是否有跑到三樓。</li>
+            <li class="report-item">5. 放學後，男、女生廁所電燈及抽風扇，請打掃的班級再幫忙巡視一下協助關閉。若最後離開廁所，也請幫忙留意是否關上廁所電源。</li>
+            <li class="report-item">6. 各項物品維修，再請事務股長到總務處窗口填寫，但請導師協助注意是否為學生隨意玩樂造成破壞？(最近一年級一樓男廁洗手台陶瓷軸心/壁面水龍頭撥桿被用力弄斷撥柄接連兩星期壞掉三個，已請學務處處理，避免有類似事件發生，破壞部分自行購買一樣的產品賠償)，(課桌椅要再提醒同學要愛惜使用到畢業)若是則須學生自付部份責任復原物品。因莊先生上班修繕時間為每日上午，會以登記順序來進行處理，再請見諒</li>
+            <li class="report-item urgent">7. 因為每晚要上保全，再請辦公室同仁以及最後離開同仁離開前再確認一下，<span class="b">晚上沒上保全期間若發生財損或破壞，保全公司不負責</span>，再請同仁們留意，謝謝。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">家長會長報告</h2><span class="badge badge-green">14 位委員名冊＋運動會方案</span></div>
+          <ul class="report-list" style="margin-bottom:16px;">
+            <li class="report-item">1. 目前家長會經費會控管使用，特殊情況需要使用家長會經費時，再請先跟會長報告請示，各班委員名單如下)</li>
+          </ul>
+
+          <div class="table-tools">
+            <input id="parentSearch" class="mini-input" type="search" placeholder="搜尋委員、學生姓名或班級..." />
+            <select id="parentGradeFilter" class="mini-input">
+              <option value="all">全部年級</option>
+              <option value="一">一年級</option>
+              <option value="二">二年級</option>
+              <option value="三">三年級</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table id="parentTable">
+              <thead>
+                <tr><th>編號</th><th>職稱</th><th>委員姓名</th><th>年</th><th>班</th><th>學生姓名</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td class="b">會長</td><td>胡銘隆</td><td>一</td><td>5</td><td>胡正瑜</td></tr>
+                <tr><td>2</td><td class="b">常委</td><td>簡恭聖</td><td>二</td><td>7</td><td>簡密緹</td></tr>
+                <tr><td>3</td><td class="b">常委</td><td>單總心</td><td>三</td><td>8</td><td>連子理</td></tr>
+                <tr><td>4</td><td>委員</td><td>易秀蓮</td><td>一</td><td>1</td><td>簡岑芳</td></tr>
+                <tr><td>5</td><td>委員</td><td>劉美珠(阿嬤)</td><td>一</td><td>6</td><td>黃軒翊</td></tr>
+                <tr><td>6</td><td>委員</td><td>陳育鈴</td><td>一</td><td>7</td><td>黃祈恩</td></tr>
+                <tr><td>7</td><td>委員</td><td>胡素梅(阿嬤)</td><td>二</td><td>1</td><td>張晙鈞</td></tr>
+                <tr><td>8</td><td>委員</td><td>張坊榳(阿嬤)</td><td>二</td><td>2</td><td>林羿禎</td></tr>
+                <tr><td>9</td><td>委員</td><td>陳明石</td><td>二</td><td>3</td><td>陳羿縫</td></tr>
+                <tr><td>10</td><td>委員</td><td>曾筱茹</td><td>二</td><td>7</td><td>張羽瑄</td></tr>
+                <tr><td>11</td><td>委員</td><td>林彥廷(阿嬤)</td><td>三</td><td>3</td><td>陳昱潤</td></tr>
+                <tr><td>12</td><td>委員</td><td>陳建宇</td><td>三</td><td>5</td><td>陳永璋</td></tr>
+                <tr><td>13</td><td>委員</td><td>張育誠</td><td>三</td><td>6</td><td>張珺璽</td></tr>
+                <tr><td>14</td><td>委員</td><td>李誌新</td><td>三</td><td>9</td><td>李泓逸</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:12px 0 14px;">PS若班級沒有家長委員，再請導師們多邀請班上家長看能否擔任班上的家長委員，謝謝，有問題可以找會長協助，以上為一二三年級家長委員目前名冊。</p>
+
+          <ul class="report-list">
+            <li class="report-item">2. 班級事務費每學年每班1000元，(需發二萬三)11/4前已發放完，下學期要發放家長委員回饋金</li>
+            <li class="report-item">3. 115上哥哥姊姊退家長會費(扣除紫南宮補助)名單共35位也已發放簽領完畢</li>
+            <li class="report-item highlight">
+              4. 之前12月份運動會在午餐室的免費中餐供餐(給專任,行政,及來賓的當天中餐，去年花費7000-8000多)，
+              <div class="sub-block">故今年運動會因為操場施工，用完工日往後時間推算校慶運動會暨操場落成典禮日期如下。</div>
+              <div class="two-col" style="margin:10px 0;">
+                <div style="padding:10px 14px;border-radius:8px;background:#fff;border:1.5px solid var(--accent);">
+                  <span class="badge badge-amber">方案一</span>　<span class="b">2027/2/26(五)</span>。機率極高
+                </div>
+                <div style="padding:10px 14px;border-radius:8px;background:#fff;border:1px solid var(--border);">
+                  <span class="badge">方案二</span>　<span class="b">2027/3/12(五)</span>。備案日期
+                </div>
+              </div>
+              <div class="sub-block">下學期預計會發放委員回饋金給班上運用，之後有下學期必花的費用(如學區小六招生禮品,藍田書院會考祈福香油5000元,學區國小畢業典禮獎項禮物,畢業生禮物,退休老師們禮金等細目，聽說有11位同仁退休)，至於以往下學期五月初會有會考包糕粽加菜(若按照去年花費家長會預算8000多給三年級加菜。今年是否照舊，再看校長及會長意見。</div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB 5: 輔導室 -->
+      <section id="tab-counseling" class="tab-panel">
+        <div class="sub-nav" data-target="counseling">
+          <button class="sub-pill active" data-filter="all">全部組別</button>
+          <button class="sub-pill" data-filter="cs-counsel">壹、輔導組</button>
+          <button class="sub-pill" data-filter="cs-data">貳、資料組</button>
+          <button class="sub-pill" data-filter="cs-special">參、特教組</button>
+        </div>
+
+        <div class="card filter-group" data-group="cs-counsel">
+          <div class="card-header"><h2 class="card-title">壹、輔導組：</h2><span class="badge">5 項</span></div>
+          <ul class="report-list">
+            <li class="report-item">一、這學期參加一年級得勝者課程的班級101~105班，共有5個班，將於12/23(三)~12/30(三)上完這學期最後一次課程，本學期共上5次課，另還有5次課程安排於下學期實施，感謝各班導師及輔導科老師的協助指導及配合。</li>
+            <li class="report-item highlight">二、<span class="u">三年級下學期選讀技藝課程</span>，已完成學生意願調查表統計，預計下學期將開設：合作式(與投商合作，上課地點在投商)—餐旅(1班)，自辦式(上課地點在校內)—餐旅(1班)及食品(1班)，共計3個班，上課名單將會發至各班，屆時再請各班導師協助請同學做確認，<span class="u">如有任何問題，請洽輔導組(115)</span>，感謝各位導師的協助。</li>
+            <li class="report-item">三、三年級全縣技藝競賽日期預計為下學期4月中上旬舉行，本校預訂寒假期間選手集訓，待日期確定後，屆時會再通知各班選手。</li>
+            <li class="report-item highlight">四、本學期「人間福報」贈報時間為115/9/7(一)~116/1/15(五)止，<span class="b u">請</span>有申請「人間福報」贈報的班級(<span class="u">一年級2,4,5,7班；二年級1,7班；三年級1,3班</span>)<span class="b u">導師叮嚀輔導股長</span>記得於贈報期間<span class="b u">每天午休過後</span>至輔導室各班班級櫃拿取，並請導師多多鼓勵同學書寫<span class="b u">讀報心得</span>，空白的讀報心得表放置於輔導室，如有需要，請隨時至輔導室領取，並於<span class="b u">學期末前擇優送至輔導室敘獎</span>，感謝各位導師的關心與付出。</li>
+            <li class="report-item highlight">五、南崗基督長老教會提供<span class="b">南投國中清寒家庭學生進步獎助學金</span>(不需要市公所低收證明)，每學期共有12個名額，每名2000元整，<span class="u">目前還有3個名額，班級內若有學生有此需要，請洽輔導組，額滿為止。</span></li>
+          </ul>
+        </div>
+
+        <div class="card filter-group" data-group="cs-data">
+          <div class="card-header"><h2 class="card-title">貳、資料組：</h2><span class="badge">3 項</span></div>
+          <ul class="report-list">
+            <li class="report-item">一、三年級導師同仁請注意，因使用電子B表，B表會由大頭照電子檔匯入系統，不須再向學生收取照片。</li>
+            <li class="report-item">二、116/1/6(三)上午9：10~11：45起分三梯次舉辦升學博覽會，請導師先生或任課老師隨班參與並協助引導學生適性洽詢適合的高中職校及五專。</li>
+            <li class="report-item">三、富邦用愛心做朋友第二期，預計12月發放，一次發放4200元。</li>
+          </ul>
+        </div>
+
+        <div class="card filter-group" data-group="cs-special">
+          <div class="card-header"><h2 class="card-title">參、特教組：</h2><span class="badge badge-green">得獎名單 7 件＋鑑定提報</span></div>
+          <ul class="report-list" style="margin-bottom:14px;">
+            <li class="report-item">一、115學年度全國學生美術比賽得獎敘獎名單：</li>
+          </ul>
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table>
+              <thead>
+                <tr><th>班級座號</th><th>姓名</th><th>獎項</th><th>敘獎</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>909-01</td><td class="b">何晨瑜</td><td>美術班組西畫佳作</td><td><span class="badge">小功二次</span></td></tr>
+                <tr><td>909-14</td><td class="b">簡瑋辰</td><td>美術班組水墨佳作</td><td><span class="badge">小功二次</span></td></tr>
+                <tr><td>707-20</td><td class="b">張弘杰</td><td>美術班組水墨佳作</td><td><span class="badge">小功二次</span></td></tr>
+                <tr><td>807-05</td><td class="b">張羽瑄</td><td>美術班組書法甲等</td><td><span class="badge badge-amber">大功一次</span></td></tr>
+                <tr><td>909-14</td><td class="b">簡瑋辰</td><td>美術班組版畫佳作</td><td><span class="badge">小功二次</span></td></tr>
+                <tr><td>909-19</td><td class="b">李玠諺</td><td>美術班組漫畫佳作</td><td><span class="badge">小功二次</span></td></tr>
+                <tr><td>901-10</td><td class="b">陳芊妤</td><td>美術班組平面設計佳作</td><td><span class="badge">小功二次</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="report-list">
+            <li class="report-item">二、第二學期網路提報時間12/21-12/28，請在12/18前跟資源班老師拿取鑑定同意書，請家長填寫基本資料、簽名，12/24前繳回資源班。</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      南投國中 115 學年度第一學期第三次導師會報（115年12月9日）｜資料來源：會議報告文件彙整
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const TARGET_SHA256 = "3c241d2674142a5f160c29ede81c822e8a834b88c254dff24c0ed4eb313970a7";
+      const TARGET_FNV = 0x54c15c28;
+      const SESSION_KEY = "ntjh_meeting_1151209_auth";
+
+      const lockOverlay = document.getElementById("lockOverlay");
+      const appShell = document.getElementById("appShell");
+      const lockForm = document.getElementById("lockForm");
+      const pwdInput = document.getElementById("pwdInput");
+      const lockError = document.getElementById("lockError");
+      const lockBtn = document.getElementById("lockBtn");
+      const printBtn = document.getElementById("printBtn");
+
+      async function verifyPassword(val) {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = new TextEncoder().encode(val);
+          const digest = await window.crypto.subtle.digest("SHA-256", buf);
+          const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+          return hex === TARGET_SHA256;
+        }
+        // Fallback for non-HTTPS local file:// environments
+        const bytes = new TextEncoder().encode(val);
+        let h = 0x811c9dc5;
+        for (let i = 0; i < bytes.length; i++) {
+          h ^= bytes[i];
+          h = Math.imul(h, 0x01000193) >>> 0;
+        }
+        return h === TARGET_FNV;
+      }
+
+      function unlock() {
+        lockOverlay.classList.add("hidden");
+        appShell.classList.add("visible");
+        sessionStorage.setItem(SESSION_KEY, "1");
+      }
+
+      function lock() {
+        sessionStorage.removeItem(SESSION_KEY);
+        pwdInput.value = "";
+        lockError.textContent = "";
+        appShell.classList.remove("visible");
+        lockOverlay.classList.remove("hidden");
+        pwdInput.focus();
+      }
+
+      if (sessionStorage.getItem(SESSION_KEY) === "1") {
+        unlock();
+      }
+
+      lockForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const val = pwdInput.value.trim();
+        if (await verifyPassword(val)) {
+          lockError.textContent = "";
+          unlock();
+        } else {
+          lockError.textContent = "密碼錯誤，請重新輸入";
+          pwdInput.select();
+        }
+      });
+
+      lockBtn.addEventListener("click", lock);
+      printBtn.addEventListener("click", () => window.print());
+
+      // Top Tab Switching
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach(b => b.classList.toggle("active", b === btn));
+          tabPanels.forEach(p => p.classList.toggle("active", p.id === "tab-" + target));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // Sub-nav Filter Pills
+      document.querySelectorAll(".sub-nav").forEach(nav => {
+        const panelId = "tab-" + nav.dataset.target;
+        const panel = document.getElementById(panelId);
+        const pills = nav.querySelectorAll(".sub-pill");
+        pills.forEach(pill => {
+          pill.addEventListener("click", () => {
+            const filter = pill.dataset.filter;
+            pills.forEach(p => p.classList.toggle("active", p === pill));
+            panel.querySelectorAll(".filter-group").forEach(card => {
+              card.style.display = (filter === "all" || card.dataset.group === filter) ? "block" : "none";
+            });
+          });
+        });
+      });
+
+      // Parent Committee Table Filter
+      const parentSearch = document.getElementById("parentSearch");
+      const parentGradeFilter = document.getElementById("parentGradeFilter");
+      const parentRows = document.querySelectorAll("#parentTable tbody tr");
+
+      function filterParentTable() {
+        const q = parentSearch.value.trim().toLowerCase();
+        const g = parentGradeFilter.value;
+        parentRows.forEach(row => {
+          const text = row.textContent.toLowerCase();
+          const grade = row.children[3].textContent.trim();
+          const matchQ = !q || text.includes(q);
+          const matchG = g === "all" || grade === g;
+          row.style.display = (matchQ && matchG) ? "" : "none";
+        });
+      }
+      parentSearch.addEventListener("input", filterParentTable);
+      parentGradeFilter.addEventListener("change", filterParentTable);
+
+      // Global Keyword Search
+      const globalSearch = document.getElementById("globalSearch");
+      const searchPanel = document.getElementById("searchResultsPanel");
+      const searchList = document.getElementById("searchResultsList");
+      const searchCount = document.getElementById("searchCount");
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      }
+
+      globalSearch.addEventListener("input", () => {
+        const q = globalSearch.value.trim();
+        if (!q) {
+          searchPanel.classList.remove("active");
+          searchList.innerHTML = "";
+          return;
+        }
+        const items = document.querySelectorAll(".tab-panel .report-item");
+        const matches = [];
+        const lowerQ = q.toLowerCase();
+        items.forEach(item => {
+          const text = item.textContent.trim();
+          if (text.toLowerCase().includes(lowerQ)) {
+            const card = item.closest(".card");
+            const title = card ? card.querySelector(".card-title").textContent : "";
+            const panel = item.closest(".tab-panel");
+            const tabId = panel ? panel.id.replace("tab-", "") : "overview";
+            matches.push({ title, text, tabId });
+          }
+        });
+
+        searchCount.textContent = matches.length + " 筆";
+        if (matches.length === 0) {
+          searchList.innerHTML = '<div class="report-item">查無符合「' + escapeHtml(q) + '」的報告內容。</div>';
+        } else {
+          const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+          searchList.innerHTML = matches.slice(0, 30).map(m => {
+            const highlighted = escapeHtml(m.text).replace(re, "<mark>$1</mark>");
+            return `<div class="report-item" style="cursor:pointer;" data-jump="${m.tabId}">
+              <span class="badge" style="margin-right:8px;">${escapeHtml(m.title)}</span>${highlighted}
+            </div>`;
+          }).join("");
+          searchList.querySelectorAll("[data-jump]").forEach(el => {
+            el.addEventListener("click", () => {
+              const targetBtn = document.querySelector(`.tab-btn[data-tab="${el.dataset.jump}"]`);
+              if (targetBtn) targetBtn.click();
+            });
+          });
+        }
+        searchPanel.classList.add("active");
+      });
+    })();
+  </script>
+</body>
+</html>
